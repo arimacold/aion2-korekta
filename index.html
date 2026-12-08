@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korekta spolszczenia AION 2</title>
+<meta name="description" content="Pomóż poprawić polskie tłumaczenie AION 2. Bez zakładania konta — propozycje zatwierdza autor spolszczenia.">
+<script src="config.js"></script>
+<style>
+:root{--bg:#161a21;--panel:#1d222b;--panel2:#232935;--line:#323a48;--text:#dde2ea;--muted:#9099ab;--accent:#3b6fd4;--accent2:#2f5bb0;--ok:#7fcf8a;--warn:#e3b55a;--err:#ff8a80;--sel:#2b3a55}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:#8fb4ff}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:18px;font-weight:600;margin:0;color:#fff}
+#info{flex:1;min-width:220px;color:var(--muted);font-size:13px}
+#notice{color:var(--warn)}
+.nick{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+input,select,textarea{background:#11141a;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+button:hover{border-color:#4a5468}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent2)}
+button:disabled{opacity:.5;cursor:default}
+nav{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--panel);overflow-x:auto}
+nav button{background:none;border:none;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);padding:10px 14px;white-space:nowrap}
+nav button.on{color:#fff;border-bottom-color:var(--accent)}
+main{padding:12px 18px 30px}
+.help{color:var(--muted);font-size:13px;margin:0 0 10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.filters select{max-width:330px}
+.filters input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.list{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.row{display:grid;grid-template-columns:1fr 1fr 34px;gap:10px;padding:8px 10px;border-bottom:1px solid #2a303c;cursor:pointer}
+.row:hover{background:var(--panel2)}
+.row.sel{background:var(--sel)}
+.row.head{cursor:default;background:var(--panel2);color:var(--muted);font-size:12px}
+.row.locked{color:#7d8597}
+.row span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.badge{display:inline-block;min-width:20px;text-align:center;border-radius:10px;background:#3a3320;color:var(--warn);font-size:12px;padding:0 6px}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;color:var(--muted);font-size:13px}
+.editor{position:sticky;top:10px}
+.meta{color:var(--muted);font-size:12px;word-break:break-all}
+.who{color:var(--warn);font-size:13px;margin-top:4px}
+.lab{color:var(--muted);font-size:12px;margin:10px 0 4px}
+.box{background:#11141a;border:1px solid var(--line);border-radius:6px;padding:8px 10px;white-space:pre-wrap;word-break:break-word;min-height:38px}
+textarea{width:100%;min-height:90px;resize:vertical}
+#qa{font-size:13px;margin:6px 0;white-space:pre-line}
+.err{color:var(--err)}.warn{color:var(--warn)}.ok{color:var(--ok)}.mut{color:var(--muted)}
+.actions{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap}
+.keys{color:var(--muted);font-size:12px}
+details{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+summary{cursor:pointer;padding:8px 10px;color:#cfd6e2}
+.mini{border-top:1px solid #2a303c;padding:7px 10px;font-size:13px}
+.mini.cur{background:var(--sel)}
+.mini .en{color:var(--muted)}
+.mini.click{cursor:pointer}.mini.click:hover{background:var(--panel2)}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.term{background:#1f2a3d;border:1px solid #2f4365;border-radius:12px;padding:2px 9px;font-size:12px}
+.term.miss{background:#3a3320;border-color:#5a4a26}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #2a303c;vertical-align:top;word-break:break-word}
+th{background:var(--panel2);color:var(--muted);font-weight:500;font-size:12px}
+.hidden{display:none!important}
+.center{padding:30px;text-align:center;color:var(--muted)}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.editor{position:static}main{padding:10px}header{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Korekta spolszczenia AION 2</h1>
+  <div id="info">Łączenie…</div>
+  <label class="nick">Twój nick: <input id="nick" maxlength="40" placeholder="np. Gracz123" style="width:150px"></label>
+</header>
+<nav>
+  <button data-tab="texts" class="on">Teksty</button>
+  <button data-tab="glossary">Słownik</button>
+  <button data-tab="ranking">Ranking pomocników</button>
+  <button data-tab="mine">Moje propozycje</button>
+</nav>
+<main>
+  <section id="tab-texts">
+    <p class="help">Znajdź tekst, popraw go po prawej i kliknij „Wyślij propozycję”. Propozycja nie zmienia tłumaczenia od razu —
+      sprawdza ją i zatwierdza autor spolszczenia. Szare wpisy z kłódką celowo zostają po angielsku.</p>
+    <div class="filters">
+      <select id="category"><option value="">Wszystkie kategorie</option></select>
+      <select id="state">
+        <option value="all">Wszystkie teksty</option>
+        <option value="untranslated">Nieprzetłumaczone</option>
+        <option value="unapproved">Niezatwierdzone (do sprawdzenia)</option>
+        <option value="suggested">Z propozycjami innych</option>
+        <option value="same_en">Takie samo jak EN (celowo)</option>
+      </select>
+      <input id="query" placeholder="Szukaj w EN, PL albo kluczu…">
+      <button id="find">Szukaj</button>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="list">
+          <div class="row head"><span>EN</span><span>PL (obecnie)</span><span title="Propozycje czekające na decyzję">Pr.</span></div>
+          <div id="rows"><div class="center">Wybierz kategorię albo filtr, albo wpisz co najmniej 3 znaki.</div></div>
+          <div class="pager"><button id="prev">Poprzednie</button><span id="page"></span><button id="next">Następne</button></div>
+        </div>
+      </div>
+      <div class="editor" id="editor">
+        <div class="meta" id="key">Wybierz wpis z listy.</div>
+        <div class="who hidden" id="who"></div>
+        <div class="lab">Tekst angielski (EN)</div><div class="box" id="en"></div>
+        <div class="terms hidden" id="terms"></div>
+        <div class="lab">Obecne tłumaczenie (PL)</div><div class="box" id="pl"></div>
+        <div class="lab">Twoja propozycja</div>
+        <textarea id="prop" disabled></textarea>
+        <div id="qa"></div>
+        <input id="comment" maxlength="500" placeholder="Komentarz (opcjonalnie), np. literówka, zła płeć, nie pasuje do kontekstu" style="width:100%" disabled>
+        <div class="actions">
+          <span class="keys">Ctrl+Enter — wyślij · Alt+↓ / Alt+↑ — następny / poprzedni wpis</span>
+          <span><button id="copy" disabled>Przywróć obecne PL</button> <button id="send" class="primary" disabled>Wyślij propozycję</button></span>
+        </div>
+        <details id="ctxBox" class="hidden" open><summary id="ctxTitle">Kontekst</summary><div id="ctx"></div></details>
+        <details id="simBox" class="hidden"><summary>Podobne teksty (jak przetłumaczono gdzie indziej)</summary><div id="sim"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-glossary" class="hidden">
+    <p class="help">Tak tłumaczymy nazwy i pojęcia w całej grze. Trzymaj się tych odpowiedników, żeby teksty były spójne.</p>
+    <div class="filters"><input id="gq" placeholder="Szukaj w słowniku…"></div>
+    <table><thead><tr><th>EN</th><th>PL</th><th>Uwagi</th></tr></thead><tbody id="gloss"><tr><td colspan="3" class="center">Wczytywanie…</td></tr></tbody></table>
+  </section>
+
+  <section id="tab-ranking" class="hidden">
+    <p class="help">Osoby z największą liczbą przyjętych propozycji. Dziękujemy!</p>
+    <table><thead><tr><th style="width:50px">#</th><th>Nick</th><th>Przyjęte propozycje</th></tr></thead><tbody id="rank"><tr><td colspan="3" class="center">Wczytywanie…</td></tr></tbody></table>
+  </section>
+
+  <section id="tab-mine" class="hidden">
+    <p class="help">Propozycje wysłane z tej przeglądarki.</p>
+    <table><thead><tr><th>Wysłano</th><th>Status</th><th>Propozycja</th><th>Uwaga autora</th></tr></thead><tbody id="mine"><tr><td colspan="4" class="center">Wczytywanie…</td></tr></tbody></table>
+  </section>
+</main>
+
+<script>
+"use strict";
+const CFG = window.AION2_KOREKTA || {};
+const PAGE = 50;
+const STATUS = {pending: ["czeka na decyzję", "mut"], accepted: ["przyjęta", "ok"], rejected: ["odrzucona", "err"], superseded: ["przyjęto inną", "mut"]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const fmtDate = v => v ? new Date(v).toLocaleString("pl-PL", {dateStyle: "short", timeStyle: "short"}) : "—";
+const nf = n => Number(n || 0).toLocaleString("pl-PL");
+
+const S = {rows: [], index: -1, offset: 0, total: 0, capped: false, glossary: null, loading: false};
+
+function clientId() {
+  let id = localStorage.getItem("aion2_client_id");
+  if (!id || id.length < 16) {
+    id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, "");
+    localStorage.setItem("aion2_client_id", id);
+  }
+  return id;
+}
+
+async function rpc(name, params) {
+  if (!CFG.url || !CFG.key) throw new Error("Strona nie ma ustawionego połączenia z bazą (config.js).");
+  const headers = {"Content-Type": "application/json", "apikey": CFG.key};
+  if (CFG.key.startsWith("eyJ")) headers["Authorization"] = "Bearer " + CFG.key;
+  let resp;
+  try {
+    resp = await fetch(CFG.url.replace(/\/+$/, "") + "/rest/v1/rpc/" + name, {method: "POST", headers, body: JSON.stringify(params || {})});
+  } catch (e) {
+    throw new Error("Brak połączenia z bazą. Sprawdź internet i spróbuj ponownie.");
+  }
+  const text = await resp.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
+  if (!resp.ok) {
+    const msg = (data && data.message) || String(text || resp.status);
+    if (/Could not find the function|PGRST202/i.test(msg)) throw new Error("Baza nie ma jeszcze funkcji strony korekty — autor spolszczenia musi zaktualizować bazę.");
+    throw new Error(msg);
+  }
+  return data;
+}
+
+/* ---------------- kontrola jakości (jak w Studio) ---------------- */
+const TOKEN_RE = /\{[^{}]*\}|%%|<\/?[A-Za-z][^<>]*?>|%(?:\d+\$)?[-+#0]*(?:\d+|\*)?(?:\.(?:\d+|\*))?(?:hh|h|ll|l|L|z|j|t)?[diuoxXfFeEgGaAcspn]|\\[nrt\\]/g;
+const L = "\\p{L}";
+const PLAYER_RE = new RegExp(`(?<![${L}])[${L}]+(?:łeś|łaś|łbyś|łabyś)(?![${L}])`, "iu");
+const MASC_RE = new RegExp(`(?<![${L}])[${L}]+(?:łem|łbym)(?![${L}])`, "iu");
+const FEM_RE = new RegExp(`(?<![${L}])[${L}]+(?:łam|łabym)(?![${L}])`, "iu");
+function tokens(s) { const c = {}; for (const t of (s.match(TOKEN_RE) || [])) c[t] = (c[t] || 0) + 1; return c; }
+function diff(a, b) { return Object.keys(a).filter(k => (a[k] || 0) > (b[k] || 0)).map(k => a[k] - (b[k] || 0) > 1 ? `${k} ×${a[k] - (b[k] || 0)}` : k); }
+function tagSeq(s) { return (s.match(/<\/?[A-Za-z][A-Za-z0-9:_-]*\b[^<>]*?>|<\/>/g) || []).map(t => t === "</>" ? t : (t.startsWith("</") ? "/" : "") + t.replace(/^<\/?([A-Za-z][A-Za-z0-9:_-]*).*$/s, "$1").toLowerCase()).join("|"); }
+function unbalanced(s) { const r = s.replace(/\{[^{}]*\}/g, ""); return r.includes("{") || r.includes("}"); }
+function genderOf(notes) { if (/\((kobieta|female)\)/i.test(notes || "")) return "f"; if (/\((mężczyzna|male)\)/i.test(notes || "")) return "m"; return ""; }
+function qaCheck(source, target, notes) {
+  const out = [];
+  if (!target.trim()) return [{l: "err", m: "Propozycja jest pusta."}];
+  const st = tokens(source), tt = tokens(target), miss = diff(st, tt), extra = diff(tt, st);
+  if (miss.length) out.push({l: "err", m: "Brak zmiennych lub znaczników z EN: " + miss.join(", ")});
+  if (extra.length) out.push({l: "err", m: "Dodano zmienne lub znaczniki, których nie ma w EN: " + extra.join(", ")});
+  if (unbalanced(target) && !unbalanced(source)) out.push({l: "err", m: "Niezamknięty nawias klamrowy { }."});
+  if (!miss.length && !extra.length && tagSeq(source) !== tagSeq(target)) out.push({l: "err", m: "Znaczniki <…> są w innej kolejności niż w EN."});
+  if (target !== target.trim() && source === source.trim()) out.push({l: "warn", m: "Spacje na początku lub końcu tekstu."});
+  if (target.includes("  ") && !source.includes("  ")) out.push({l: "warn", m: "Podwójne spacje."});
+  if ((source.match(/\n/g) || []).length !== (target.match(/\n/g) || []).length) out.push({l: "warn", m: "Inna liczba nowych linii niż w EN."});
+  const p = target.match(PLAYER_RE);
+  if (p) out.push({l: "warn", m: `Forma „${p[0]}” zdradza płeć gracza — napisz bezosobowo (np. „udało ci się”, „musisz”).`});
+  const g = genderOf(notes);
+  if (g === "f" && MASC_RE.test(target) && !FEM_RE.test(target)) out.push({l: "warn", m: "Mówi kobieta, a tekst ma męskie formy (np. „zrobiłem”)."});
+  if (g === "m" && FEM_RE.test(target) && !MASC_RE.test(target)) out.push({l: "warn", m: "Mówi mężczyzna, a tekst ma żeńskie formy (np. „zrobiłam”)."});
+  if (/(?<![\w<{:/])HP(?![\w>}])/.test(target)) out.push({l: "warn", m: "Skrót „HP” — w polskiej wersji używamy „PŻ”."});
+  if (/(?<![\w<{:/])MP(?![\w>}])/.test(target)) out.push({l: "warn", m: "Skrót „MP” — w polskiej wersji używamy „PM”."});
+  return out;
+}
+
+/* ---------------- start ---------------- */
+async function init() {
+  $("nick").value = localStorage.getItem("aion2_nick") || "";
+  $("nick").addEventListener("change", () => localStorage.setItem("aion2_nick", $("nick").value.trim()));
+  document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+  $("find").onclick = () => search(0);
+  $("query").addEventListener("keydown", e => { if (e.key === "Enter") search(0); });
+  $("category").onchange = () => search(0);
+  $("state").onchange = () => search(0);
+  $("prev").onclick = () => search(Math.max(0, S.offset - PAGE));
+  $("next").onclick = () => search(S.offset + PAGE);
+  $("prop").addEventListener("input", updateQa);
+  $("copy").onclick = () => { const r = cur(); if (r) { $("prop").value = r.translation || ""; updateQa(); } };
+  $("send").onclick = send;
+  $("gq").addEventListener("input", renderGlossary);
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey && e.key === "Enter" && !$("send").disabled) { e.preventDefault(); send(); }
+    if (e.altKey && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); move(e.key === "ArrowDown" ? 1 : -1); }
+  });
+  try {
+    const info = await rpc("aion2_public_info");
+    if (!info || !info.enabled) {
+      $("info").innerHTML = '<span class="err">Korekta jest teraz wyłączona przez autora spolszczenia.</span>' + (info && info.message ? `<br>${esc(info.message)}` : "");
+      $("rows").innerHTML = '<div class="center">Zajrzyj później.</div>';
+      return;
+    }
+    $("info").innerHTML = `Baza: ${nf(info.entry_count)} tekstów · propozycji czeka na decyzję: ${nf(info.pending)}` + (info.message ? `<br><span id="notice">${esc(info.message)}</span>` : "");
+    const cats = await rpc("aion2_public_categories");
+    for (const c of cats || []) {
+      const pct = c.total ? Math.round(100 * c.translated / c.total) : 0;
+      const o = document.createElement("option");
+      o.value = c.category; o.textContent = `${c.category} · ${nf(c.total)} · ${pct}% PL`;
+      $("category").appendChild(o);
+    }
+    const start = [...$("category").options].find(o => o.value === "Dialogi i przerywniki");
+    if (start) $("category").value = start.value; else if ($("category").options.length > 1) $("category").selectedIndex = 1;
+    search(0);
+    loadGlossary();
+  } catch (e) {
+    $("info").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+  }
+}
+
+function showTab(tab) {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  for (const t of ["texts", "glossary", "ranking", "mine"]) $("tab-" + t).classList.toggle("hidden", t !== tab);
+  if (tab === "glossary") loadGlossary();
+  if (tab === "ranking") loadRanking();
+  if (tab === "mine") loadMine();
+}
+
+/* ---------------- lista ---------------- */
+async function search(offset) {
+  const category = $("category").value, state = $("state").value, query = $("query").value.trim();
+  if (!category && state === "all" && query.length < 3) {
+    $("rows").innerHTML = '<div class="center">Wybierz kategorię albo filtr, albo wpisz co najmniej 3 znaki.</div>';
+    return;
+  }
+  $("page").textContent = "Szukam…";
+  try {
+    const data = await rpc("aion2_public_search2", {p_query: query, p_category: category, p_state: state, p_offset: offset, p_limit: PAGE});
+    S.rows = data.rows || []; S.total = data.total || 0; S.capped = !!data.capped; S.offset = offset;
+    renderRows();
+    select(S.rows.length ? 0 : -1);
+  } catch (e) {
+    $("page").textContent = "";
+    $("rows").innerHTML = `<div class="center err">${esc(e.message)}</div>`;
+  }
+}
+
+function renderRows() {
+  $("rows").innerHTML = S.rows.length ? S.rows.map((r, i) =>
+    `<div class="row${i === S.index ? " sel" : ""}${r.locked_en ? " locked" : ""}" data-i="${i}">` +
+    `<span>${esc(r.source)}</span><span>${r.locked_en ? "[kłódka] " : ""}${esc(r.translation)}</span>` +
+    `<span>${r.pending ? `<span class="badge">${r.pending}</span>` : ""}</span></div>`).join("")
+    : '<div class="center">Nic nie znaleziono.</div>';
+  document.querySelectorAll("#rows .row").forEach(el => el.onclick = () => {
+    select(+el.dataset.i);
+    if (window.innerWidth <= 860) $("editor").scrollIntoView({behavior: "smooth", block: "start"});   // telefon: edytor jest pod listą
+  });
+  const shown = S.rows.length;
+  $("page").textContent = S.total ? `${nf(S.offset + 1)}–${nf(S.offset + shown)} z ${nf(S.total)}${S.capped ? "+" : ""}` : "";
+  $("prev").disabled = S.offset <= 0;
+  $("next").disabled = S.offset + shown >= S.total;
+}
+
+const cur = () => S.rows[S.index];
+
+function move(step) {
+  const i = S.index + step;
+  if (i >= 0 && i < S.rows.length) { select(i); document.querySelectorAll("#rows .row")[i]?.scrollIntoView({block: "nearest"}); }
+  else if (i >= S.rows.length && !$("next").disabled) search(S.offset + PAGE);
+  else if (i < 0 && !$("prev").disabled) search(Math.max(0, S.offset - PAGE));
+}
+
+/* ---------------- edytor ---------------- */
+function select(i) {
+  S.index = i;
+  document.querySelectorAll("#rows .row").forEach((el, j) => el.classList.toggle("sel", j === i));
+  const r = cur();
+  const on = !!r && !r.locked_en;
+  for (const id of ["prop", "comment", "copy", "send"]) $(id).disabled = !on;
+  $("ctxBox").classList.add("hidden"); $("simBox").classList.add("hidden");
+  if (!r) {
+    $("key").textContent = "Wybierz wpis z listy."; $("en").textContent = ""; $("pl").textContent = ""; $("prop").value = "";
+    $("who").classList.add("hidden"); $("terms").classList.add("hidden"); $("qa").textContent = "";
+    return;
+  }
+  $("key").textContent = `${r.key} · ${r.category || ""}` + (r.pending ? ` · propozycji innych: ${r.pending}` : "");
+  $("who").textContent = r.notes || ""; $("who").classList.toggle("hidden", !r.notes);
+  $("en").textContent = r.source || ""; $("pl").textContent = r.translation || "";
+  $("prop").value = r.translation || "";
+  updateQa();
+  if (r.locked_en) { $("qa").innerHTML = '<span class="mut">Ten wpis ma kłódkę — celowo zostaje po angielsku.</span>'; }
+  loadContext(r); loadSimilar(r);
+}
+
+function glossaryHits(source) {
+  if (!S.glossary || !source) return [];
+  const low = source.toLowerCase();
+  return S.glossary.filter(g => g.en && (g.case_sensitive ? source.includes(g.en) : low.includes(g.en.toLowerCase()))).slice(0, 12);
+}
+
+function renderTerms() {
+  const r = cur();
+  const hits = r ? glossaryHits(r.source) : [];
+  const text = $("prop").value.toLowerCase();
+  $("terms").innerHTML = hits.map(g => {
+    const miss = g.pl && !text.includes(g.pl.toLowerCase().slice(0, Math.max(3, g.pl.length - 2)));
+    return `<span class="term${miss ? " miss" : ""}" title="${esc(g.note || "")}">${esc(g.en)} → ${esc(g.pl)}</span>`;
+  }).join("");
+  $("terms").classList.toggle("hidden", !hits.length);
+}
+
+function updateQa() {
+  const r = cur();
+  if (!r || r.locked_en) return;
+  renderTerms();
+  const t = $("prop").value;
+  if (t === (r.translation || "")) { $("qa").innerHTML = '<span class="mut">Zmień tekst, aby wysłać propozycję.</span>'; return; }
+  const issues = qaCheck(r.source || "", t, r.notes || "");
+  $("qa").innerHTML = issues.length ? issues.slice(0, 6).map(i => `<span class="${i.l}">${i.l === "err" ? "Błąd: " : "Uwaga: "}${esc(i.m)}</span>`).join("\n")
+    : '<span class="ok">Kontrola jakości: bez uwag.</span>';
+}
+
+async function send() {
+  const r = cur();
+  if (!r || r.locked_en) return;
+  const nick = $("nick").value.trim();
+  if (nick.length < 2) { $("qa").innerHTML = '<span class="err">Wpisz swój nick (2–40 znaków) u góry strony.</span>'; $("nick").focus(); return; }
+  localStorage.setItem("aion2_nick", nick);
+  const text = $("prop").value;
+  if (!text.trim() || text === (r.translation || "")) { updateQa(); return; }
+  const errors = qaCheck(r.source || "", text, r.notes || "").filter(i => i.l === "err");
+  if (errors.length && !confirm("Kontrola jakości znalazła błędy:\n• " + errors.map(e => e.m).join("\n• ") +
+      "\n\nBez zmiennych typu {0} i znaczników <…> gra może wyświetlić tekst źle. Wysłać mimo to?")) return;
+  $("send").disabled = true;
+  try {
+    const res = await rpc("aion2_public_suggest", {p_key: r.key, p_translation: text, p_nick: nick,
+      p_comment: $("comment").value.trim(), p_client_id: clientId(), p_base_revision: r.revision});
+    if (res.status === "ok" || res.status === "updated") {
+      if (res.status === "ok") { r.pending = (r.pending || 0) + 1; renderRows(); }
+      $("comment").value = "";
+      $("qa").innerHTML = res.status === "ok" ? '<span class="ok">Wysłano. Dziękujemy — propozycja czeka na zatwierdzenie.</span>'
+        : '<span class="ok">Zaktualizowano Twoją wcześniejszą propozycję dla tego wpisu.</span>';
+    } else {
+      $("qa").innerHTML = `<span class="warn">${esc(res.message || res.status)}</span>`;
+    }
+  } catch (e) {
+    $("qa").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+  } finally {
+    $("send").disabled = !cur() || cur().locked_en;
+  }
+}
+
+/* ---------------- kontekst i podobne ---------------- */
+async function loadContext(r) {
+  try {
+    const data = await rpc("aion2_public_context", {p_key: r.key});
+    if (cur() !== r || !data || data.kind === "none" || !(data.rows || []).length) return;
+    $("ctxTitle").textContent = data.kind === "cutscene" ? `Kontekst: cała scena przerywnika (${data.rows.length} kwestii)` : `Kontekst: inne teksty tego zadania (${data.rows.length})`;
+    $("ctx").innerHTML = data.rows.map(x => `<div class="mini${x.key === r.key ? " cur" : ""}">` +
+      (x.notes ? `<div class="who">${esc(x.notes)}</div>` : "") +
+      `<div class="en">${esc(x.source)}</div><div>${esc(x.translation)}</div></div>`).join("");
+    $("ctxBox").classList.remove("hidden");
+    $("ctx").querySelector(".cur")?.scrollIntoView({block: "nearest"});
+  } catch (e) { /* kontekst jest dodatkiem */ }
+}
+
+async function loadSimilar(r) {
+  try {
+    const rows = await rpc("aion2_public_similar", {p_key: r.key, p_limit: 8});
+    if (cur() !== r || !rows || !rows.length) return;
+    $("sim").innerHTML = rows.map(x => `<div class="mini click" title="Kliknij, aby wstawić to tłumaczenie do propozycji">` +
+      `<div class="en">${esc(x.source)}</div><div>${esc(x.translation)}</div><div class="meta">${esc(x.category)} · podobieństwo ${Math.round(x.score * 100)}%</div></div>`).join("");
+    $("sim").querySelectorAll(".mini").forEach((el, i) => el.onclick = () => {
+      if (!cur() || cur().locked_en) return;
+      $("prop").value = rows[i].translation; updateQa(); $("prop").focus();
+    });
+    $("simBox").classList.remove("hidden");
+  } catch (e) { /* dodatek */ }
+}
+
+/* ---------------- słownik, ranking, moje ---------------- */
+async function loadGlossary() {
+  if (S.glossary) { renderGlossary(); return; }
+  try { S.glossary = await rpc("aion2_public_glossary") || []; renderGlossary(); renderTerms(); }
+  catch (e) { $("gloss").innerHTML = `<tr><td colspan="3" class="center err">${esc(e.message)}</td></tr>`; }
+}
+function renderGlossary() {
+  if (!S.glossary) return;
+  const q = $("gq").value.trim().toLowerCase();
+  const rows = S.glossary.filter(g => !q || (g.en + " " + g.pl + " " + (g.note || "")).toLowerCase().includes(q));
+  $("gloss").innerHTML = rows.length ? rows.slice(0, 500).map(g => `<tr><td>${esc(g.en)}</td><td>${esc(g.pl)}</td><td class="mut">${esc(g.note || "")}</td></tr>`).join("")
+    : '<tr><td colspan="3" class="center">Brak haseł.</td></tr>';
+}
+async function loadRanking() {
+  try {
+    const rows = await rpc("aion2_public_ranking", {p_limit: 50}) || [];
+    $("rank").innerHTML = rows.length ? rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.nick)}</td><td>${nf(r.accepted)}</td></tr>`).join("")
+      : '<tr><td colspan="3" class="center">Jeszcze nikt — możesz być pierwszy.</td></tr>';
+  } catch (e) { $("rank").innerHTML = `<tr><td colspan="3" class="center err">${esc(e.message)}</td></tr>`; }
+}
+async function loadMine() {
+  try {
+    const rows = await rpc("aion2_public_my_suggestions", {p_client_id: clientId(), p_limit: 200}) || [];
+    $("mine").innerHTML = rows.length ? rows.map(r => {
+      const [label, cls] = STATUS[r.status] || [r.status, "mut"];
+      return `<tr><td>${fmtDate(r.created_at)}</td><td class="${cls}">${esc(label)}</td><td>${esc(r.suggested)}</td><td class="mut">${esc(r.review_note || "")}</td></tr>`;
+    }).join("") : '<tr><td colspan="4" class="center">Nie wysłano jeszcze żadnej propozycji z tej przeglądarki.</td></tr>';
+  } catch (e) { $("mine").innerHTML = `<tr><td colspan="4" class="center err">${esc(e.message)}</td></tr>`; }
+}
+
+init();
+</script>
+</body>
+</html>
